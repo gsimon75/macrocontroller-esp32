@@ -56,7 +56,7 @@ MEMW(void) {
 
 // into the code. HIGHLY discouraged, as it supports only 32-bit operations,
 // and anything else silently crashes the system.
-#define TEXT volatile __attribute__((section(".text")))
+#define TEXT __attribute__((section(".text")))
 
 
 // Interrupt dispatching

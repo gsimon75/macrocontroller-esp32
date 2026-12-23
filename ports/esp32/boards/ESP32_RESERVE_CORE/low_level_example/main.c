@@ -45,7 +45,7 @@ my_timer_isr(void) {
     /*  The output waveform is 62 ms long
         At the beginning there are 13 triplets each representing 1 input bit: 0 -> 101, 1 -> 100, msb first
         The start bit is 0->101, the stop bit is 1->100, between the packets it's 0.
-        We sample the status every time we lower to command bit (mcu sets it at rising edge) */
+        We sample the status every time we lower the command bit (mcu sets it at rising edge) */
     static uint32_t ms = 0;
     static uint32_t status = 0;
 
@@ -77,6 +77,7 @@ my_timer_isr(void) {
             break;
 
             default: {
+                // triplet 10[x]
                 uint32_t bit_idx = ms / 3;
                 if (bit_idx == 0) {         // start bit -> triplet 10[1]
                     REG_WRITE(GPIO_OUT_W1TS_REG, BIT(16));
@@ -177,10 +178,8 @@ main(void) {
     // arm alarm and start TG1_T0
     REG_SET_BIT(TIMG_T0CONFIG_REG(1), TIMG_T0_ALARM_EN | TIMG_T0_EN);
 
-
     // register inter-core notification handler
     ipi_register_handler(my_ipi_isr);
-
 
     while (1) {
         WAITI0();
