@@ -193,7 +193,8 @@ The (supposedly) safe ones:
 - memcpy, memmove, memset, memcmp, bzero, strlen, strcpy, strncpy, strcmp, strncmp, NOT strtok, but maybe strtok_r,
 - crc32_le, crc32_be, crc16_le, crc16_be, crc8_le, crc8_be, MD5Init, MD5Update, MD5Final, ets_sha256_init, ets_sha256_update, ets_sha256_finish, base64_encode, base64_decode
 
-(They are defined in `$IDF_PATH/components/esp_rom/esp32/ld/esp32.rom.libc-funcs.ld`.)
+(They are defined in `$IDF_PATH/components/esp_rom/esp32/ld/esp32.rom.libc-funcs.ld`, their signatures are in
+`$IDF_PATJ/components/esp_rom/esp32/include/esp32/rom/*.h`.)
 
 
 ### Register definitions and constants
