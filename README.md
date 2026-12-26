@@ -1,4 +1,4 @@
-# Macrocontroller
+# M*a*crocontroller
 
 There are computers and there are microcontrollers, what's the difference?
 
@@ -57,11 +57,6 @@ to actually try, so by default they don't :).
 
 Technically this whole project could be merged back to MicroPython without hurting anything there, but the scopes are totally
 different, and I don't want to clutter theirs with something that's not related to it at all.
-
-Also, I'd like to keep the possibility to track the official MP repo, so the branch `master` is their original one, and all
-our special stuff is on the branch `esp32-unicore`. It's easier to merge it back later if needed, than pollute the `master`
-now and separate it if some unresolvable incompatibility comes down from upstream.
-(Which may happen if _their_ scope requires it.)
 
 Therefore this brief introduction ends here, the specifics are in the [board README](ports/esp32/boards/ESP32_RESERVE_CORE/README.md).
 
